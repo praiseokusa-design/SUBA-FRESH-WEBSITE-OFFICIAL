@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Payment Checkout</title>
+
+  <!-- Bootstrap -->
+  <link href="bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <style>
+    body {
+      background: #f8f9fa;
+    }
+    .card {
+      border-radius: 18px;
+    }
+    .btn-round {
+      border-radius: 999px;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container-fluid">
+  <!-- CLOSE BUTTON -->
+  <a href="products.html" class="btn btn-danger btn-sm position-absolute top-0 end-0 m-3 rounded-circle shadow-sm">
+    <i class="bi bi-x-lg"></i>
+  </a>
+
+  <div class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+
+        <!-- Payment Card -->
+        <div class="card shadow-lg border-0">
+
+          <!-- CARD HEADER -->
+          <div class="card-header bg-primary text-white text-center">
+            <h4 class="mb-0">Payment Checkout</h4>
+            <small>Suba Fresh Fry</small>
+          </div>
+
+          <!-- CARD BODY -->
+          <div class="card-body p-4">
+
+            <!-- NAME & LOCATION -->
+            <div class="card mb-4 border-0 shadow-sm">
+              <div class="card-body">
+                <h5 class="mb-3 fw-bold">Customer Details</h5>
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="customerName" class="form-control" placeholder="Enter your name">
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label">Location</label>
+                    <input type="text" id="customerLocation" class="form-control" placeholder="Enter your location">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Total Amount -->
+            <div class="alert alert-info text-center mb-4">
+              <h5 class="mb-1">Total Amount to Pay</h5>
+              <h3 class="fw-bold text-primary">
+                KES <span id="payAmount">0</span>
+              </h3>
+            </div>
+
+            <!-- Payment Options -->
+            <div class="d-grid gap-3">
+
+              <button class="btn btn-success btn-round btn-lg" onclick="payWithMpesa()">
+                <i class="bi bi-phone-fill me-2"></i> Pay with M-Pesa
+              </button>
+
+              <button class="btn btn-primary btn-round btn-lg" data-bs-toggle="collapse" data-bs-target="#paypal">
+                <i class="bi bi-paypal me-2"></i> Pay with PayPal
+              </button>
+
+              <div class="collapse" id="paypal">
+                <div class="card card-body">
+                  <p class="mb-3">Secure payment using your PayPal account or card.</p>
+                  <button class="btn btn-primary w-100">
+                    <i class="bi bi-paypal me-2"></i> Pay with PayPal
+                  </button>
+                </div>
+              </div>
+
+              <button class="btn btn-outline-dark btn-round btn-lg" data-bs-toggle="collapse" data-bs-target="#bank">
+                <i class="bi bi-bank me-2"></i> Bank Transfer
+              </button>
+
+              <div class="collapse" id="bank">
+                <div class="card card-body">
+                  <p class="mb-3">Transfer funds to any of the banks below:</p>
+
+                  <ul class="list-group">
+                    <li class="list-group-item d-flex align-items-center">
+                      <i class="bi bi-building me-3 text-primary"></i>
+                      KCB Bank
+                    </li>
+                    <li class="list-group-item d-flex align-items-center">
+                      <i class="bi bi-building me-3 text-success"></i>
+                      Equity Bank
+                    </li>
+                    <li class="list-group-item d-flex align-items-center">
+                      <i class="bi bi-building me-3 text-info"></i>
+                      Standard Chartered Bank
+                    </li>
+                  </ul>
+
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- CARD FOOTER -->
+          <div class="card-footer text-center text-muted">
+            Secure payments powered by Suba Fresh Fry
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const total = localStorage.getItem("orderTotal");
+
+      if (!total || total === "0") {
+        alert("No order found. Please select products first.");
+        window.location.href = "products.html";
+        return;
+      }
+
+      document.getElementById("payAmount").textContent = total;
+      window.paymentAmount = total;
+
+      // Load saved customer details if exist
+      document.getElementById("customerName").value = localStorage.getItem("customerName") || "";
+      document.getElementById("customerLocation").value = localStorage.getItem("customerLocation") || "";
+    });
+
+    function payWithMpesa() {
+      const name = document.getElementById("customerName").value.trim();
+      const location = document.getElementById("customerLocation").value.trim();
+
+      if (!name || !location) {
+        alert("Please enter your name and location before proceeding.");
+        return;
+      }
+
+      // Save customer details
+      localStorage.setItem("customerName", name);
+      localStorage.setItem("customerLocation", location);
+
+      const phone = prompt("Enter your M-Pesa phone number (2547XXXXXXXX):");
+      if (!phone) return;
+
+      fetch("mpesa_stk.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          phone: phone,
+          amount: Number(window.paymentAmount),
+          name: name,
+          location: location
+        })
+      })
+      .then(res => res.json())
+      .then(() => {
+        alert("STK Push sent! Check your phone to complete payment.");
+      })
+      .catch(() => {
+        alert("Payment failed. Try again.");
+      });
+    }
+  </script>
+</div>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Our Products</title>
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <!-- Bootstrap CSS -->
+  <link href="bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #f8fafc, #e9f2ff);
+      min-height: 100vh;
+    }
+    .hero {
+      background: white;
+      border-radius: 18px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    }
+    .card-icon {
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(13,110,253,0.1);
+      margin: 0 auto 1rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container-fluid">
+
+  <!-- Close Button -->
+  <a href="index.html" class="btn btn-danger btn-sm position-absolute top-0 end-0 m-3">
+    <i class="bi bi-x-lg"></i>
+  </a>
+
+  <div class="container py-5">
+    <div class="hero">
+
+      <!-- Header -->
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Our Product Categories</h2>
+        <p class="text-muted">Choose a section to view available products</p>
+      </div>
+
+      <!-- Category Cards -->
+      <div class="row g-4">
+
+       <!-- Fish -->
+            <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body text-center">
+                <div class="card-icon">
+                    <i class="bi bi-fish fs-2 text-primary"></i>
+                </div>
+                <h5 class="card-title fw-bold">Fish Section</h5>
+                <p class="card-text text-muted">Fresh lake and ocean fish.</p>
+                <a href="fish.html" class="btn btn-primary rounded-pill">
+                    <i class="bi bi-arrow-right-circle me-2"></i> View Fish
+                </a>
+                </div>
+            </div>
+            </div>
+
+
+        <!-- Chicken -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center">
+              <div class="card-icon">
+                <i class="bi bi-egg-fried fs-3 text-primary"></i>
+              </div>
+              <h5 class="card-title fw-bold">Chicken Section</h5>
+              <p class="card-text text-muted">Clean, fresh chicken products.</p>
+              <a href="chicken.html" class="btn btn-primary rounded-pill">
+                <i class="bi bi-arrow-right-circle me-2"></i> View Chicken
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Peanut & Honey -->
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center">
+              <div class="card-icon">
+                <i class="bi bi-basket3 fs-3 text-primary"></i>
+              </div>
+              <h5 class="card-title fw-bold">Peanut & Honey</h5>
+              <p class="card-text text-muted">Pure peanut butter and natural honey.</p>
+              <a href="peanut-honey.html" class="btn btn-primary rounded-pill">
+                <i class="bi bi-arrow-right-circle me-2"></i> View Products
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div> <!-- row -->
+    </div> <!-- hero -->
+  </div> <!-- container -->
+
+  <!-- section footer -->
+                <section class="row bg-danger text-light p-4 mt-4">
+            <div class="col-md-4 fs-6" >
+                <h4 class="text-center">About Us</h4>
+                <p>TGet weekly updates on the newest design stories, case studies and tips right in your mailbox. Subscribe now!</p>
+            </div>
+
+            <div class="col-md-4">
+                <h4 class="text-center">Contact Us</h4>
+                <form action="">
+                    <input type="email" placeholder="Enter your email" class="form-control" required> <br>
+                    <textarea name="" id="" placeholder="Leave a comment.." class="form-control"></textarea> <br>
+                    <input type="submit" value="Send a Message" class="btn btn-primary">
+                </form>
+
+            </div>
+
+            <div class="col-md-4 text-center">
+                <h4>Stay Connected</h4>
+                <a href="https://www.facebook.com"><img src="images/fb.png" alt=""></a>
+                <a href="https://www.instagram.com"><img src="images/in.png" alt=""></a>
+                <a href="https://www.x.com"><img src="images/x.png" alt=""></a>
+
+                <p class="mt-2">visit our website</p>
+
+            </div>
+
+                </section>
+                
+         <section class="row bg-dark text-light text-center pt-3 pb-2">
+                <h5 class="fs-6">Developed by Praise Washingtone Okusa. &copy; 2026. All Rights Reserved</h5>
+         </section>
+
+        <!-- End of Footer -->
+
+</div>
+</body>
+</html>
